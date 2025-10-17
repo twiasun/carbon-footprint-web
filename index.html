@@ -89,10 +89,10 @@
     <div class="glass" style="padding:28px; margin-bottom:16px;">
       <div class="h1">Personal Carbon Footprint</div>
       <div class="muted" style="margin-top:8px;">Interactive demo — Transport emissions only</div>
-      <div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap;">
-        <button class="btn" id="btnTransport">Transport</button>
-        <button class="btn btn-ghost" disabled title="Coming soon">Household Energy</button>
-      </div>
+<div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap;">
+  <button class="btn" id="btnTransport">Transport</button>
+</div>
+
     </div>
 
     <div class="glass" style="padding:24px;">
@@ -159,15 +159,25 @@
 
 <script>
 (function(){
-  const FACTOR = { car:0.20, bus:0.10, metro:0.04, bike:0.00, walk:0.00, flight:0.18 };
+// Updated emission factors (kg CO₂e/km, lifecycle-based)
+const FACTOR = {
+  car: 0.20,
+  bus: 0.10,
+  metro: 0.04,
+  ebike: 0.022,   // Electric bicycle
+  bike: 0.016,
+  walk: 0.026,
+  flight: 0.18
+};
   const BUBBLES = [
-    { key:'car',   label:'Car',    size:220, bg:'linear-gradient(145deg,#ffd9d9,#fff2e1)', delay:.2 },
-    { key:'bus',   label:'Bus',    size:200, bg:'linear-gradient(145deg,#e2f5ff,#e9f1ff)', delay:.6 },
-    { key:'metro', label:'Metro',  size:180, bg:'linear-gradient(145deg,#eafde6,#f5fff0)', delay:.4 },
-    { key:'bike',  label:'Bike',   size:160, bg:'linear-gradient(145deg,#fff0f7,#ffeaf5)', delay:.1 },
-    { key:'walk',  label:'Walk',   size:160, bg:'linear-gradient(145deg,#f0f5ff,#eef7ff)', delay:.3 },
-    { key:'flight',label:'Flight', size:240, bg:'linear-gradient(145deg,#eef0ff,#f0f6ff)', delay:.5 }
-  ];
+  { key:'car',    label:'Car',     size:220, bg:'linear-gradient(145deg,#ffd9d9,#fff2e1)', delay:.2 },
+  { key:'bus',    label:'Bus',     size:200, bg:'linear-gradient(145deg,#e2f5ff,#e9f1ff)', delay:.6 },
+  { key:'metro',  label:'Metro',   size:180, bg:'linear-gradient(145deg,#eafde6,#f5fff0)', delay:.4 },
+  { key:'ebike',  label:'E-Bike',  size:170, bg:'linear-gradient(145deg,#e8f9f2,#ecfffb)', delay:.45 },
+  { key:'bike',   label:'Bike',    size:160, bg:'linear-gradient(145deg,#fff0f7,#ffeaf5)', delay:.1 },
+  { key:'walk',   label:'Walk',    size:160, bg:'linear-gradient(145deg,#f0f5ff,#eef7ff)', delay:.3 },
+  { key:'flight', label:'Flight',  size:240, bg:'linear-gradient(145deg,#eef0ff,#f0f6ff)', delay:.5 }
+];
 
   const bubblesEl = document.getElementById('bubbles');
   const sheet = document.getElementById('sheet');
